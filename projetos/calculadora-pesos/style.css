@@ -1,0 +1,19 @@
+/* Animação de pulso/brilho nos blocos ao calcular */
+@keyframes pulseBloco {
+  0% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+  50% { transform: scale(1.05); box-shadow: 0 8px 18px rgba(0,0,0,0.35); }
+  100% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+}
+
+.blocos-animados {
+  animation: pulseBloco 0.6s ease-in-out;
+}
+#marcaDagua {
+  position: fixed;       /* fixa no canto da tela */
+  bottom: 20px;          /* distância do canto inferior */
+  right: 20px;           /* distância do canto direito */
+  width: 80px;           /* tamanho da imagem */
+  opacity: 0.2;          /* transparente para não atrapalhar */
+  pointer-events: none;  /* permite clicar nos elementos por cima */
+  z-index: 1000;         /* garante que fique acima do fundo */
+}

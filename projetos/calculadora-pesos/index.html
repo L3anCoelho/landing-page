@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Medidor Avançado de Pesos Optimist</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
+    color: #1a1a1a;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  header {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 25px;
+    text-align: center;
+    font-size: 2.4em;
+    font-weight: bold;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+  }
+
+  h2, h3 { color: #0b3d91; margin-bottom: 12px; }
+
+  #mensagem {
+    white-space: pre-line;
+    font-weight: bold;
+    background-color: #e1e8f0;
+    padding: 22px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    font-size: 1.18em;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+  }
+
+  label { font-weight: bold; margin-right: 5px; }
+
+  input[type="number"], input[type="text"] {
+    padding: 14px 16px;
+    margin: 5px;
+    width: 130px;
+    border-radius: 10px;
+    border: 2px solid #0b3d91;
+    font-size: 1.05em;
+  }
+
+  .bloco {
+    background-color: #f0f4f8;
+    padding: 18px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.4s;
+  }
+
+  .bloco:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  }
+
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  }
+
+  button:hover { transform: scale(1.1); box-shadow: 0 5px 14px rgba(0,0,0,0.25); }
+
+  #adicionarBloco { background-color: #0b3d91; color: white; margin-bottom: 15px; }
+  #adicionarBloco i { margin-right: 8px; }
+
+  #calcularBtn { background-color: #3f7fff; color: white; margin-top: 12px; margin-bottom: 18px; }
+  #calcularBtn i { margin-right: 8px; }
+
+  #limparHistorico { background-color: #1a1a1a; color: white; margin-bottom: 12px; }
+  #limparHistorico i { margin-right: 8px; }
+
+  #resultado { margin-top: 20px; font-size: 1.55em; font-weight: bold; color: #0b3d91; }
+
+  ul#historico {
+    list-style-type: none;
+    padding: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    border: 2px solid #0b3d91;
+    border-radius: 14px;
+    background-color: #f0f4f8;
+  }
+
+  ul#historico li {
+    padding: 12px;
+    border-bottom: 1px solid #3f7fff;
+    font-size: 1em;
+  }
+
+  ul#historico li:nth-child(odd) { background-color: #e1e8f0; }
+
+  @media (max-width: 600px) {
+    input[type="number"], input[type="text"] { width: 95px; font-size: 1em; }
+    .bloco { flex-direction: column; align-items: flex-start; }
+    button { width: 100%; margin-top: 5px; }
+  }
+
+  /* MARCA D’ÁGUA FIXA NO CANTO */
+  #marcaDagua {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 80px;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 1000;
+  }
+</style>
+</head>
+<body>
+
+<header>OPTIMIST</header>
+
+<h2>Medidor de Quantidade Avançado</h2>
+<p id="mensagem">
+Bem-vindo ao Medidor Avançado de Contagem de Pesos Optimist!
+Agora você pode calcular a quantidade total de unidades de seus sacos de forma rápida e precisa,
+registrar cada medição no histórico e gerenciar blocos de qualquer tamanho ou peso.
+</p>
+
+<label for="nomeSaco">Nome do saco:</label>
+<input type="text" id="nomeSaco" placeholder="Ex: Saco A">
+
+<div id="blocosContainer">
+  <div class="bloco">
+    <label>Bloco (unidades):</label>
+    <input type="number" class="blocoQtd" value="1" min="1" />
+    <label>Peso por unidade (g):</label>
+    <input type="number" class="pesoUnidade" step="0.01" value="0.5" />
+    <button class="removerBloco"><i class="fa fa-trash"></i>Remover</button>
+  </div>
+</div>
+
+<button id="adicionarBloco"><i class="fa fa-plus"></i>Adicionar Bloco</button>
+
+<br>
+<label for="pesoTotal">Peso total do saco (g):</label>
+<input type="number" id="pesoTotal" placeholder="Ex: 380" />
+
+<button id="calcularBtn"><i class="fa fa-calculator"></i>Calcular quantidade total</button>
+
+<p id="resultado"></p>
+
+<h3>Histórico de Sacos</h3>
+<button id="limparHistorico"><i class="fa fa-trash-alt"></i>Limpar Histórico</button>
+<ul id="historico"></ul>
+
+<!-- MARCA D’ÁGUA FIXA NO CANTO -->
+<img src="img/coelhoviltrumita.jpg" alt="Marca d’água" id="marcaDagua">
+
+<script src="app.js"></script>
+<script>
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.closest('.removerBloco')){
+      const bloco = e.target.closest('.bloco');
+      bloco.classList.add('removing');
+      setTimeout(() => { bloco.remove(); }, 500);
+    }
+  });
+</script>
+</body>
+</html>
